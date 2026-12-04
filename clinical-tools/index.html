@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Urology Digital – Clinical Tools Hub</title>
+<link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Uro Tools"><title>Urology Digital – Clinical Tools Hub</title>
 <style>
 *{box-sizing:border-box}body{margin:0;font:14px/1.45 system-ui,sans-serif;color:#18303a;background:#f4f7f8;display:flex;flex-direction:column;height:100vh}
 header{background:#0b4f6c;color:#fff;padding:10px 16px;display:flex;gap:12px;align-items:center;flex-wrap:wrap}
@@ -13,7 +13,7 @@ main{flex:1;min-width:0;display:flex;flex-direction:column}iframe{flex:1;border:
 .card{background:#fff;border:1px solid #d5dee2;border-radius:8px;padding:12px;cursor:pointer}.card:hover{border-color:#0b4f6c}.card b{display:block}.card span{font-size:12px;color:#567}
 table{border-collapse:collapse;background:#fff;width:100%}td,th{border:1px solid #d5dee2;padding:6px 8px;text-align:left;vertical-align:top;font-size:13px}
 footer{background:#fff3e0;border-top:1px solid #e6c9a0;padding:6px 14px;font-size:12px}
-@media(max-width:700px){.wrap{flex-direction:column}nav{width:100%;max-height:34vh}}
+@media(max-width:700px){.wrap{flex-direction:column}nav{width:100%;display:flex;overflow-x:auto;border-right:0;border-bottom:1px solid #d5dee2;flex:none}nav a{white-space:nowrap;border-bottom:0;padding:9px 12px}nav a small{display:none}nav a.on{border-left:0;padding-left:12px;border-bottom:3px solid #0b4f6c}footer{font-size:11px}}
 </style></head><body>
 <header><h1>🔬 Urology Digital – Clinical Tools Hub</h1><input id="q" placeholder="Search tools (e.g. LUTS, PSA, UTI)…" aria-label="Search tools"></header>
 <div class="wrap"><nav id="nav"></nav><main id="main"></main></div>
@@ -35,7 +35,7 @@ var T=[
 ["changes","What changed (Nov 2026)","Guideline currency log"]];
 var CH=[
 ["Справки (BG)","NEW 4 Dec 2026: 10 Bulgarian reference tables (from emailed PDFs), searchable; not clinically verified"],
-["Prostatitis","EAU 2026 refs; MHRA fluoroquinolone restriction added; NG110 mis-citation removed"],
+["Prostatitis","EAU 2026 refs; MHRA fluoroquinolone restriction added; NICE NG110 (acute prostatitis) correctly cited"],
 ["STI","BASHH 2025–26: chlamydia TOC not routine; gonorrhoea TOC by indication; M. genitalium regimen; PEP raltegravir 1200 mg OD; follow-up testing"],
 ["Recurrent UTI","EAU 2026/NG112; D-mannose downgraded (MERIT 2024)"],
 ["Prostate cancer","EAU 2026 refs; NG131 flagged under update; logic unchanged"],
@@ -55,4 +55,5 @@ else d.innerHTML='<h2>What changed – 23 Nov 2026</h2><table><tr><th>Tool</th><
 main.appendChild(d)}else{var f=document.createElement('iframe');f.src='tools/'+id+'.html';f.title=id;main.appendChild(f)}}
 document.getElementById('q').oninput=function(e){var v=e.target.value.toLowerCase();[].forEach.call(nav.children,function(a){a.classList.toggle('hide',!!v&&a.dataset.s.indexOf(v)<0)})};
 window.onhashchange=show;show();
+try{if("serviceWorker" in navigator&&location.protocol.indexOf("http")==0)navigator.serviceWorker.register("sw.js")}catch(e){}
 </script></body></html>
